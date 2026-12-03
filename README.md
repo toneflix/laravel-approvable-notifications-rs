@@ -143,11 +143,17 @@ impl HasApprovableNotifications for User {
 - The morph type columns store each model's morph name (`user` for `User`, or `#[model(morph = "..")]`) rather than a PHP class name.
 - The empty `ApprovableNotifications` facade has no counterpart.
 
+The crate's `mysql`, `postgres` and `sqlite` features turn on the matching `laravel-rust` driver. You don't need them when your application already enables a driver.
+
 ## Testing
 
 ```shell
 cargo test
 ```
+
+## Releasing
+
+Bump `version` in `Cargo.toml`, then push a matching tag, such as `v0.1.0`, or publish a GitHub release for it. The release workflow checks the tag against `Cargo.toml`, runs the tests and publishes the crate to crates.io with the `CARGO_REGISTRY_TOKEN` repository secret.
 
 ## License
 

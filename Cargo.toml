@@ -6,6 +6,7 @@ rust-version = "1.99"
 description = "A Laravel Rust package for database notifications that users approve or reject."
 license = "MIT"
 repository = "https://github.com/toneflix/laravel-approvable-notifications-rs"
+readme = "README.md"
 keywords = ["laravel", "notifications", "approval", "database"]
 categories = ["database", "web-programming"]
 
@@ -16,6 +17,14 @@ name = "approvable_notifications"
 laravel-rust = { version = "0.1.6", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+[features]
+mysql = ["laravel-rust/database-mysql"]
+postgres = ["laravel-rust/database-postgres"]
+sqlite = ["laravel-rust/database-sqlite"]
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
 
 [dev-dependencies]
 laravel-rust = { version = "0.1.6", default-features = false, features = ["database-sqlite"] }
