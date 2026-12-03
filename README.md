@@ -153,7 +153,7 @@ cargo test
 
 ## Releasing
 
-Bump `version` in `Cargo.toml`, then push a matching tag, such as `v0.1.0`, or publish a GitHub release for it. The release workflow checks the tag against `Cargo.toml`, runs the tests and publishes the crate to crates.io with the `CARGO_REGISTRY_TOKEN` repository secret.
+Publish a GitHub release or push a version tag, such as `v0.1.0`. The release workflow writes that version into `Cargo.toml` on the default branch, runs the tests and publishes the crate to crates.io with the `CARGO_REGISTRY_TOKEN` repository secret.
 
 ## License
 
