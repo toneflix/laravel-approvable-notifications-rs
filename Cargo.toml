@@ -1,6 +1,6 @@
 [package]
 name = "laravel-approvable-notifications"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.99"
 description = "A Laravel Rust package for database notifications that users approve or reject."
