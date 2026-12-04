@@ -5,7 +5,7 @@ A [Laravel Rust](https://laravel.com/rust) package for database notifications th
 ## Requirements
 
 - Rust 1.99 or newer
-- `laravel-rust` 0.1 with a database driver feature, such as `database-postgres`, `database-mysql` or `database-sqlite`
+- `laravel-rust` 0.2 with a database driver feature, such as `database-postgres`, `database-mysql` or `database-sqlite`
 
 ## Installation
 

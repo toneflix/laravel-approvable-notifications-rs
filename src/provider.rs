@@ -11,6 +11,8 @@ use laravel::model::{Created, Updated};
 use crate::events::{ApprovableNotificationCreated, ApprovableNotificationUpdated};
 use crate::{HasApprovableNotifications, Notification, SendsApprovableNotifications, Status};
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 type Callback = Arc<
     dyn Fn(Notification) -> Pin<Box<dyn Future<Output = laravel::Result<()>> + Send>> + Send + Sync,
 >;
@@ -147,8 +149,7 @@ impl ApprovableNotificationsServiceProvider {
 
 impl ServiceProvider for ApprovableNotificationsServiceProvider {
     fn register(&self, app: &mut Registrar) {
-        app.migrations()
-            .add(laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         let created = Arc::new(self.callbacks.clone());
         let updated = created.clone();
