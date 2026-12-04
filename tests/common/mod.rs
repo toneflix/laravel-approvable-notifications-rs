@@ -67,6 +67,8 @@ pub struct School {
     pub updated_at: Option<Timestamp>,
 }
 
+laravel::db::migrations!(fn migrations = "tests/migrations");
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -74,7 +76,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_providers(|providers| {
             providers.add(ApprovableNotificationsServiceProvider::new().notifiable::<User>());
         })
-        .with_migrations(laravel::db::migrations!("tests/migrations"))
+        .with_migrations(migrations())
         .refresh_database()
 }
 

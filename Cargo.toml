@@ -14,7 +14,7 @@ categories = ["database", "web-programming"]
 name = "approvable_notifications"
 
 [dependencies]
-laravel-rust = { version = "0.1.6", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
@@ -27,4 +27,4 @@ sqlite = ["laravel-rust/database-sqlite"]
 features = ["sqlite"]
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.6", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite"] }
